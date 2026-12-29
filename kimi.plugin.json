@@ -1,0 +1,35 @@
+{
+  "name": "workbuddy",
+  "version": "1.0.0",
+  "description": "Use WorkBuddy models and credits inside Kimi Code: detect WorkBuddy desktop login, pick an account and models, view remaining credits, and configure an OpenAI-compatible provider.",
+  "keywords": [
+    "workbuddy",
+    "provider",
+    "models",
+    "credits",
+    "account"
+  ],
+  "author": "WorkBuddy Kimi Plugin Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/kang26/kimi-plugin-workbuddy",
+  "interface": {
+    "displayName": "WorkBuddy",
+    "shortDescription": "接入 WorkBuddy 账号、模型与剩余积分",
+    "longDescription": "检测 WorkBuddy 桌面端登录状态，选择账号与 WorkBuddy 模型，查看剩余积分，并自动配置 Kimi Code 的 workbuddy provider 与本地转发服务。",
+    "developerName": "WorkBuddy Kimi Plugin Contributors",
+    "websiteURL": "https://github.com/kang26/kimi-plugin-workbuddy",
+    "defaultLocale": "zh-CN"
+  },
+  "commands": "./commands/",
+  "skills": "./skills/",
+  "systemPrompt": "WorkBuddy 插件已启用。当用户提到 WorkBuddy、workbuddy 模型、WorkBuddy 积分/额度、WorkBuddy 账号或接入 WorkBuddy 时，先调用 mcp__workbuddy__workbuddy_status 检测登录状态，再按需使用 mcp__workbuddy__workbuddy_list_accounts、mcp__workbuddy__workbuddy_select_account、mcp__workbuddy__workbuddy_list_models、mcp__workbuddy__workbuddy_credits、mcp__workbuddy__workbuddy_install。用户也可以使用斜杠命令 /workbuddy:setup、/workbuddy:status、/workbuddy:credits、/workbuddy:models、/workbuddy:accounts。",
+  "mcpServers": {
+    "workbuddy": {
+      "command": "node",
+      "args": [
+        "./mcp/server.mjs"
+      ],
+      "deferred": false
+    }
+  }
+}
